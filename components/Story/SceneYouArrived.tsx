@@ -54,7 +54,8 @@ export function SceneYouArrived() {
           <p className="text-sm sm:text-base leading-relaxed text-[#3f3630] font-light">
             Asking your parents to court you on December 13, 2024 had my knees
             shaking harder than any exam I&apos;ve ever taken. Waiting until
-            January 4, 2026 was the easiest yes of my life.
+            January 4, 2026—the day you finally said yes to me—was worth every
+            single second.
           </p>
         </div>
       </div>
