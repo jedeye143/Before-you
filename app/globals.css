@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Before Palette */
+  --before-black: #0b0c0e;
+  --before-charcoal: #15171a;
+  --before-slate: #26292e;
+  --before-muted: #727780;
+  --before-fog: #b8bcc4;
+
+  /* After Palette */
+  --after-cream: #faf6f0;
+  --after-warm-white: #fffdf9;
+  --after-wood: #c59b76;
+  --after-wood-deep: #8c6647;
+  --after-green: #6b8e6e;
+  --after-green-soft: #9bb89b;
+  --after-sunlight: #f4d69c;
+  --after-blush: #e5b8b0;
+  --after-ink: #2b2522;
+  --after-ink-muted: #6c6059;
+
+  /* Dynamic interpolated scene variables (updated by GSAP ScrollTrigger) */
+  --scene-progress: 0;
+  --scene-warmth: 0;
+  --scene-bg: #0e1013;
+  --scene-fg: #e5e7eb;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--before-black);
+  color: var(--before-fog);
+  scroll-behavior: auto; /* Controlled by Lenis */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--before-black);
+}
+
+/* Subtle analog film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Tactile paper texture for notes & postcards */
+.paper-texture {
+  background-image: radial-gradient(
+      rgba(43, 37, 34, 0.03) 1px,
+      transparent 0
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(240, 232, 220, 0.2) 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Gentle curtain sway animation */
+@keyframes curtainSway {
+  0%,
+  100% {
+    transform: skewX(0deg) translateX(0px);
+  }
+  50% {
+    transform: skewX(1.6deg) translateX(4px);
+  }
+}
+
+.animate-curtain {
+  animation: curtainSway 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Gentle steam rise for coffee mug */
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-22px) scaleX(1.25);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 3.8s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 4.4s ease-out 1.4s infinite;
+}
+
+/* Subtle monitor cursor blink */
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 0.85;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursorBlink 1.3s step-end infinite;
+}
+
+/* Custom scrollbar hidden for cinematic immersion */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(160, 150, 140, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 150, 140, 0.5);
 }
