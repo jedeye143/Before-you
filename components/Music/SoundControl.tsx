@@ -21,7 +21,13 @@ export function SoundControl({
   const isWarm = warmth > 0.45;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3 md:px-10 md:py-6 pointer-events-none">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-5 md:px-10 md:py-6 pointer-events-none transition-colors duration-700 ${
+        isWarm
+          ? "bg-gradient-to-b from-[#f4ede3]/90 via-[#f4ede3]/55 to-transparent"
+          : "bg-gradient-to-b from-[#0b0c0f]/90 via-[#0b0c0f]/55 to-transparent"
+      }`}
+    >
       <div
         className={`flex items-center gap-3 text-xs tracking-[0.2em] uppercase transition-colors duration-700 ${
           isWarm ? "text-[#5a4e46]" : "text-[#9ca3af]"

@@ -120,8 +120,8 @@ export function LivingRoomStage({ progress, warmth }: LivingRoomStageProps) {
       />
 
       <svg
-        viewBox={isPortrait ? "100 -40 1030 980" : "0 0 1440 900"}
-        preserveAspectRatio="xMidYMid slice"
+        viewBox={isPortrait ? "105 40 1030 840" : "0 0 1440 900"}
+        preserveAspectRatio={isPortrait ? "xMidYMid meet" : "xMidYMid slice"}
         className="h-full w-full transition-opacity duration-300"
         style={{ opacity: stageQuietness }}
       >
@@ -148,9 +148,9 @@ export function LivingRoomStage({ progress, warmth }: LivingRoomStageProps) {
           </linearGradient>
         </defs>
 
-        {/* Floor */}
-        <rect x="0" y="675" width="1440" height="225" fill={colors.floor} />
-        <line x1="0" y1="675" x2="1440" y2="675" stroke={colors.floorLine} strokeWidth="2" />
+        {/* Floor (oversized width & height so portrait phones never show a seam) */}
+        <rect x="-1200" y="675" width="3840" height="1600" fill={colors.floor} />
+        <line x1="-1200" y1="675" x2="2640" y2="675" stroke={colors.floorLine} strokeWidth="2" />
 
         {/* Soft Woven Rug */}
         <ellipse
