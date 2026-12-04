@@ -12,7 +12,7 @@ export function SceneLittleThings() {
     <section
       id="scene-little-things"
       data-scene="little-things"
-      className="relative min-h-screen py-28 sm:py-36 px-6 md:px-16 z-10"
+      className="relative min-h-dvh py-20 sm:py-36 px-5 sm:px-6 md:px-16 z-10"
     >
       <div className="mx-auto max-w-5xl">
         <div className="story-reveal max-w-lg mx-auto text-center space-y-4 mb-16 sm:mb-20">

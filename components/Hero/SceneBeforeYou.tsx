@@ -15,7 +15,7 @@ export function SceneBeforeYou() {
       className="relative z-10 px-6"
     >
       {/* Beat 1: The quiet room & glowing monitor */}
-      <div className="min-h-screen flex flex-col items-center justify-center text-center relative">
+      <div className="min-h-dvh flex flex-col items-center justify-center text-center relative">
         <div className="max-w-xl mx-auto space-y-6">
           <p className="text-[11px] uppercase tracking-[0.36em] text-[#7f858f]">
             Scene I · Quiet Rain

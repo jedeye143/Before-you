@@ -12,7 +12,7 @@ export function SceneMemories() {
     <section
       id="scene-memories"
       data-scene="memories"
-      className="relative min-h-screen py-28 sm:py-36 px-6 md:px-16 z-10"
+      className="relative min-h-dvh py-20 sm:py-36 px-5 sm:px-6 md:px-16 z-10"
     >
       <div className="mx-auto max-w-6xl">
         <div className="story-reveal max-w-lg space-y-4 mb-14 sm:mb-20">

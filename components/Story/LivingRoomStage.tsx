@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 interface LivingRoomStageProps {
   /** Global normalized scroll progress across the story (0 to 1) */
@@ -35,6 +35,15 @@ function lerpHex(hexA: string, hexB: string, t: number): string {
  * with zero abrupt color snaps.
  */
 export function LivingRoomStage({ progress, warmth }: LivingRoomStageProps) {
+  const [isPortrait, setIsPortrait] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsPortrait(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   // Smooth eased curves for color, saturation, and brightness
   const colorCurve = smoothstep(0.08, 0.72, warmth);
   const grayscale = 1 - smoothstep(0.1, 0.58, warmth);
@@ -111,7 +120,7 @@ export function LivingRoomStage({ progress, warmth }: LivingRoomStageProps) {
       />
 
       <svg
-        viewBox="0 0 1440 900"
+        viewBox={isPortrait ? "100 -40 1030 980" : "0 0 1440 900"}
         preserveAspectRatio="xMidYMid slice"
         className="h-full w-full transition-opacity duration-300"
         style={{ opacity: stageQuietness }}
